@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>$page_title</title>
+    <meta name="description" content="$description" />
+    <meta name="robots" content="index, follow" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="$page_title" />
+    <meta property="og:description" content="$description" />
+    <meta property="og:url" content="$site_url" />
+    $image_meta
+    <link rel="canonical" href="$site_url" />
+    <link rel="stylesheet" href="styles.css" />
+    <script type="application/ld+json">$structured_data</script>
+  </head>
+  <body>
+    <header class="site-header">
+      <nav class="nav" aria-label="Main navigation">
+        <a href="#research">Research</a>
+        <a href="#publications">Publications</a>
+      </nav>
+    </header>
+
+    <main id="home">
+      <section class="hero" aria-labelledby="name">
+        <div class="hero-inner">
+          $photo
+          <div>
+            <p id="title" class="eyebrow">$title</p>
+            <h1 id="name">$name</h1>
+            <p id="affiliation" class="affiliation">$affiliation</p>
+            <p id="summary" class="summary">$summary</p>
+            <div id="links" class="links" aria-label="Academic profiles">$links</div>
+          </div>
+        </div>
+      </section>
+
+      <section id="research" class="section" aria-labelledby="research-title">
+        <h2 id="research-title">Research Experiences</h2>
+        <div id="research-list" class="timeline">
+$research
+        </div>
+      </section>
+
+      <section id="publications" class="section" aria-labelledby="publications-title">
+        <h2 id="publications-title">Publications</h2>
+        <div id="publications-list" class="publication-list">
+$publications
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span id="footer-name">$name</span>
+      <span>Last updated: <time id="updated-at" datetime="$last_updated">$last_updated</time></span>
+    </footer>
+  </body>
+</html>

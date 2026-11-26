@@ -1,128 +1,69 @@
-# Academic Homepage
+# Lifeng Liu — Academic Homepage
 
-这是一个可以直接部署到 GitHub Pages 的个人学术主页模板。页面内容集中维护在 `data.json`，适合展示个人简介、研究经历、学术成果、联系方式和学术链接。
+公开主页：**https://lifeng0417.github.io/**
 
-## 文件说明
+个人资料集中维护在 `data.json`。GitHub Actions 在每次推送到 `main` 后自动生成完整的静态 HTML，并发布到 GitHub Pages。姓名、机构、研究经历、论文和学术链接无需运行 JavaScript 即可读取。
 
-- `index.html`: 页面结构与 SEO 基础信息。
-- `styles.css`: 页面样式。
-- `script.js`: 读取 `data.json` 并渲染主页内容。
-- `data.json`: 你的个人信息、研究经历、论文和链接。后续主要修改这个文件。
+## 更新个人资料
 
-## 第一次发布到 GitHub Pages
-
-### 方式一：发布到个人主页仓库
-
-如果你的 GitHub 用户名是 `your-github-username`，创建一个名为：
+在 GitHub 网页中编辑 `data.json`，提交到 `main` 即可。也可以在本地修改后执行：
 
 ```bash
-your-github-username.github.io
-```
-
-的公开仓库。这个仓库发布后，访问地址通常是：
-
-```text
-https://your-github-username.github.io/
-```
-
-然后在本地执行：
-
-```bash
-git init
-git add .
-git commit -m "Create academic homepage"
-git branch -M main
-git remote add origin https://github.com/your-github-username/your-github-username.github.io.git
-git push -u origin main
-```
-
-推送完成后，进入 GitHub 仓库页面：
-
-```text
-Settings -> Pages -> Build and deployment -> Source -> Deploy from a branch
-```
-
-选择：
-
-```text
-Branch: main
-Folder: /root
-```
-
-保存后等待 1-3 分钟，主页即可访问。
-
-### 方式二：发布到普通项目仓库
-
-如果仓库不是 `your-github-username.github.io`，例如 `academic-homepage`，访问地址通常是：
-
-```text
-https://your-github-username.github.io/academic-homepage/
-```
-
-这时需要把 `data.json` 里的 `siteUrl` 改成这个地址，并把 `index.html` 里的 canonical 链接也改成这个地址。
-
-## 如何修改个人信息
-
-打开 `data.json`，替换以下字段：
-
-- `name`: 你的姓名。
-- `title`: 你的身份，例如 Ph.D. Student、Research Assistant、Assistant Professor。
-- `affiliation`: 学校、学院、实验室或机构。
-- `siteUrl`: 你的主页 URL。
-- `photo`: 个人照片路径，例如 `assets/profile.jpg`。如果不放照片，保留空字符串。
-- `summary`: 主页顶部的一句话简介。
-- `biography`: 个人简介段落。
-- `links`: Google Scholar、ORCID、GitHub、LinkedIn 等链接。
-- `experience`: 研究经历。
-- `publications`: 论文、会议、期刊、预印本或 working paper。
-- `contact`: 邮箱和其他联系方式。
-
-每次修改后执行：
-
-```bash
-git add .
+python3 scripts/build.py
+git add data.json index.html robots.txt sitemap.xml
 git commit -m "Update homepage content"
 git push
 ```
 
-GitHub Pages 会自动重新部署。
+常用字段：
 
-## 如何添加照片
+- `name`、`title`、`affiliation`：姓名、身份、机构；机构内可用 `\n` 换行。
+- `summary`：研究方向。
+- `photo`：照片路径，例如 `assets/profile.png`。
+- `links`：ORCID、Google Scholar 等学术资料链接。
+- `researchExperiences`：研究经历列表。
+- `publications`：论文引用列表。
+- `lastUpdated`：资料实际更新日期，格式为 `YYYY-MM-DD`，同时用于站点地图。
+- `siteUrl`：公开主页的完整 HTTPS 地址。
 
-创建 `assets` 文件夹，把照片放进去，例如：
+网页端只改 `data.json` 也会自动发布新内容；仓库根目录的 `index.html` 是本地生成的快照，线上版本以 Actions 的生成结果为准。请修改 `templates/index.html` 调整结构，修改 `styles.css` 调整样式。
 
-```text
-assets/profile.jpg
-```
+## 部署设置与检查
 
-然后把 `data.json` 中的字段改为：
+仓库 **Settings → Pages → Build and deployment → Source** 应选择 **GitHub Actions**。
 
-```json
-"photo": "assets/profile.jpg"
-```
+工作流是 `.github/workflows/pages.yml`。在仓库的 Actions 标签页查看 “Build and deploy academic homepage” 是否成功，也可以通过 “Run workflow” 手动部署。
 
-照片建议使用正方形或接近正方形，大小控制在 500KB-1MB 左右。
-
-## 搜索引擎收录建议
-
-发布后，搜索引擎可能需要几天到几周才会收录。为了更容易被搜索到：
-
-- 使用 `你的姓名 + academic homepage`、`你的姓名 + 学校` 这样的清晰标题和简介。
-- 在 Google Scholar、ORCID、GitHub、LinkedIn、学校个人页中互相链接到这个主页。
-- 保持仓库公开。
-- 在 `data.json` 中填写真实姓名、机构、研究关键词、论文标题。
-- 发布后可以到 Google Search Console 提交主页 URL。
-
-## 本地预览
-
-因为页面通过 `fetch("data.json")` 读取数据，建议用本地服务器预览：
+构建脚本只使用 Python 3 标准库，无需安装依赖：
 
 ```bash
-python3 -m http.server 8000
+python3 scripts/build.py --output-dir _site
+python3 -m http.server 8000 --directory _site
 ```
 
-然后打开：
+然后访问 http://localhost:8000/。Python 3.6 用户可先 `cd _site` 再运行 `python3 -m http.server 8000`。页面不依赖数据请求，也可以直接打开生成的 `index.html`。
 
-```text
-http://localhost:8000
-```
+## Google 搜索收录
+
+网站可访问与被搜索引擎收录是两个不同的状态。静态正文、canonical、Person 结构化数据、`robots.txt` 和 `sitemap.xml` 已由构建脚本生成；它们有助于发现和读取内容，但不能保证收录或排名。缺少 robots.txt 本身也不等于禁止抓取。
+
+在 [Google Search Console](https://search.google.com/search-console/) 中：
+
+1. 选择或添加网址前缀资源 `https://lifeng0417.github.io/`，不要选择需要验证整个 `github.io` 域名的 Domain 方式。
+2. 完成所有权验证。已有的 `google29e4673bcae3010c.html` 会随网站发布；若它属于当前 Google 账户，可使用该文件继续验证，否则使用 Search Console 为当前账户提供的新验证文件。
+3. 在“站点地图”提交 `https://lifeng0417.github.io/sitemap.xml`。
+4. 用“网址检查”检查 `https://lifeng0417.github.io/`，确认实时测试可以读取后，点击“请求编入索引”。
+
+验证文件需要一直保留；仅发布验证文件不会自动完成账户验证或索引请求。Google 的抓取可能需要数天到数周，是否收录及何时显示由 Google 决定。参见 [Google 官方重新抓取说明](https://developers.google.com/search/docs/crawling-indexing/ask-google-to-recrawl)。
+
+也可把主页链接添加到 Google Scholar、ORCID、学校个人页及 GitHub 个人资料中，方便访问者和搜索引擎发现主页。
+
+## 文件说明
+
+- `data.json`：个人资料的唯一维护入口。
+- `templates/index.html`：页面模板。
+- `scripts/build.py`：生成静态正文、元数据、robots 和 sitemap，并打包公开资源。
+- `index.html`、`robots.txt`、`sitemap.xml`：本地生成快照。
+- `styles.css`、`assets/`：样式和照片。
+- `google*.html`：Google 所有权验证文件，构建时原样保留。
+- `script.js`：保留旧版本页面的兼容资源，新版首页不再加载它。
