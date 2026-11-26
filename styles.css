@@ -82,9 +82,10 @@ main {
 
 .profile-photo {
   width: 220px;
-  height: 220px;
+  max-width: 100%;
+  height: auto;
   border-radius: 8px;
-  object-fit: cover;
+  object-fit: contain;
   background: var(--line);
   box-shadow: var(--shadow);
 }
@@ -253,7 +254,6 @@ h3 {
 
   .profile-photo {
     width: 150px;
-    height: 150px;
   }
 
   h1 {

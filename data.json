@@ -5,7 +5,7 @@
   "siteUrl": "https://lifeng0417.github.io/",
   "photo": "assets/profile.png",
   "summary": "Research interests include machine learning, remote sensing, biomedical image processing, and medical image analysis.",
-  "lastUpdated": "2026-05-06",
+  "lastUpdated": "2026-11-26",
   "links": [
     {
       "label": "ORCID",
@@ -17,11 +17,7 @@
     }
   ],
   "researchExperiences": [
-    "UAEU-NTU Joint Research Grants, Medical Image Processing with Deep Learning and Algebra.",
-    "Collaboration Study, An Optimized Denoising Method for Accurate Fluorescence Protein Images Intensity Correction.",
-    "5th NHG CMTi Grants, Personalized Multi-Modal Glaucoma Screening via Self-Supervised and Meta-Learning.",
-    "Master's Capstone Project, Fluid Localization in Low-quality Images of The Eye Captured with Portable Devices.",
-    "北京空间飞行器总体设计部，基于超分辨率的目标识别技术研究."
+    "UAEU-NTU Joint Research Grants, Medical Image Processing with Deep Learning and Algebra."
   ],
   "publications": [
     "Zhu, P., Gao, L., Huang, Y., Liu, L., Yang, Z., & Zhang, Y. (2026, March). Frequency-Dependent Scheduled Schrödinger Bridge for Underwater Acoustic Signal Denoising. In Proceedings of the AAAI Conference on Artificial Intelligence (Vol. 40, No. 34, pp. 29124-29132).",

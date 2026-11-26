@@ -3,6 +3,7 @@
 
 import argparse
 import datetime
+import hashlib
 import html
 import json
 from pathlib import Path
@@ -47,7 +48,7 @@ def build(output):
     image_meta = ""
     if data.get("photo"):
         person["image"] = urljoin(site_url, data["photo"])
-        photo = '<img id="profile-photo" class="profile-photo" src="{}" alt="{} profile photo" width="220" height="220" />'.format(
+        photo = '<img id="profile-photo" class="profile-photo" src="{}" alt="{} profile photo" width="220" />'.format(
             escape(data["photo"]), escape(data["name"])
         )
         image_meta = '<meta property="og:image" content="{}" />'.format(
@@ -62,6 +63,7 @@ def build(output):
         description=escape(description),
         site_url=escape(site_url),
         last_updated=escape(data["lastUpdated"]),
+        styles_version=hashlib.sha256((ROOT / "styles.css").read_bytes()).hexdigest()[:12],
         photo=photo,
         image_meta=image_meta,
         # Prevent a literal </script> in profile text from ending the JSON-LD block.
